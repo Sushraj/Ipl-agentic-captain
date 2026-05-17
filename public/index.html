@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Captain Cool - Agentic IPL Strategist</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --border: #334155;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        h1 {
+            grid-column: 1 / -1;
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            grid-column: 1 / -1;
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 0.75rem;
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            color: var(--text-main);
+            font-family: inherit;
+            box-sizing: border-box;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+        }
+
+        button {
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-top: 1rem;
+        }
+
+        button:hover {
+            background-color: var(--accent-hover);
+        }
+
+        button:disabled {
+            background-color: var(--border);
+            cursor: not-allowed;
+        }
+
+        .output-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .agent-card {
+            background-color: rgba(15, 23, 42, 0.5);
+            border-left: 4px solid var(--accent);
+            padding: 1rem;
+            border-radius: 0.5rem;
+        }
+
+        .agent-card.analyst { border-color: #8b5cf6; }
+        .agent-card.strategist { border-color: var(--accent); }
+        .agent-card.advocate { border-color: #ef4444; }
+        .agent-card.captain { border-color: var(--success); background-color: rgba(16, 185, 129, 0.1); }
+
+        .agent-name {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+        }
+
+        .agent-content {
+            font-size: 0.95rem;
+            white-space: pre-wrap;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+        }
+        
+        .spinner {
+            border: 3px solid rgba(255,255,255,0.1);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border-left-color: var(--accent);
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 0.5rem;
+        }
+
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Captain Cool 🏏</h1>
+    <p class="subtitle">Multi-Agent IPL Match Strategist powered by Google Gemini</p>
+
+    <!-- Input Form -->
+    <div class="card">
+        <h2 style="margin-top:0; font-size:1.25rem;">Match Situation</h2>
+        <form id="matchForm">
+            <div class="form-group">
+                <label>Venue</label>
+                <select id="venue" required>
+                    <option value="Wankhede Stadium, Mumbai">Wankhede Stadium, Mumbai</option>
+                    <option value="M. A. Chidambaram Stadium, Chennai">M. A. Chidambaram Stadium, Chennai</option>
+                    <option value="M. Chinnaswamy Stadium, Bengaluru">M. Chinnaswamy Stadium, Bengaluru</option>
+                    <option value="Eden Gardens, Kolkata">Eden Gardens, Kolkata</option>
+                    <option value="Narendra Modi Stadium, Ahmedabad">Narendra Modi Stadium, Ahmedabad</option>
+                </select>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div class="form-group">
+                    <label>Innings</label>
+                    <select id="innings" required>
+                        <option value="1">1st Innings (Defending)</option>
+                        <option value="2">2nd Innings (Chasing)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Current Over</label>
+                    <input type="text" id="over" placeholder="e.g. 17.2" required>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div class="form-group">
+                    <label>Score</label>
+                    <input type="text" id="score" placeholder="e.g. 154" required>
+                </div>
+                <div class="form-group">
+                    <label>Wickets</label>
+                    <input type="number" id="wickets" min="0" max="9" placeholder="e.g. 4" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Batting Team & Batsmen</label>
+                <input type="text" id="batsmen" placeholder="e.g. CSK (Dhoni on strike, Jadeja non-striker)" required>
+            </div>
+
+            <div class="form-group">
+                <label>Bowling Team & Bowler Stats</label>
+                <input type="text" id="bowlers" placeholder="e.g. MI (Bumrah 2 overs left, Rashid 1 over left)" required>
+            </div>
+
+            <div class="form-group">
+                <label>Target / Required Rate (If 2nd Innings)</label>
+                <input type="text" id="targetInfo" placeholder="e.g. Need 45 from 16 balls">
+            </div>
+
+            <button type="submit" id="submitBtn">Generate Strategy</button>
+        </form>
+    </div>
+
+    <!-- Output Display -->
+    <div class="card output-section" id="outputSection" style="display: flex;">
+        
+        <div id="loading" class="loading">
+            <div class="spinner"></div> Agents are debating...
+        </div>
+
+        <div id="results" style="display: none; flex-direction: column; gap: 1rem;">
+            
+            <div class="agent-card analyst">
+                <div class="agent-name">📊 Data Analyst (Tool Call: Weather API)</div>
+                <div class="agent-content" id="resAnalyst"></div>
+            </div>
+
+            <div class="agent-card strategist">
+                <div class="agent-name">🧠 Strategist (Initial Plan)</div>
+                <div class="agent-content" id="resInitial"></div>
+            </div>
+
+            <div class="agent-card advocate">
+                <div class="agent-name">😈 Devil's Advocate (Critique)</div>
+                <div class="agent-content" id="resAdvocate"></div>
+            </div>
+
+            <div class="agent-card strategist">
+                <div class="agent-name">🧠 Strategist (Revised Plan)</div>
+                <div class="agent-content" id="resFinal"></div>
+            </div>
+
+            <div class="agent-card captain">
+                <div class="agent-name">🎙️ Captain's Voice (Final Decision)</div>
+                <div class="agent-content" id="resCaptain"></div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('matchForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const btn = document.getElementById('submitBtn');
+        const loading = document.getElementById('loading');
+        const results = document.getElementById('results');
+        
+        btn.disabled = true;
+        loading.style.display = 'block';
+        results.style.display = 'none';
+
+        const context = {
+            venue: document.getElementById('venue').value,
+            innings: document.getElementById('innings').value,
+            over: document.getElementById('over').value,
+            score: document.getElementById('score').value,
+            wickets: document.getElementById('wickets').value,
+            batsmen: document.getElementById('batsmen').value,
+            bowlers: document.getElementById('bowlers').value,
+            targetInfo: document.getElementById('targetInfo').value,
+        };
+
+        try {
+            const res = await fetch('/api/strategize', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(context)
+            });
+            
+            const data = await res.json();
+            
+            if (res.ok) {
+                document.getElementById('resAnalyst').textContent = data.analystReport;
+                document.getElementById('resInitial').textContent = data.initialPlan;
+                document.getElementById('resAdvocate').textContent = data.advocateCritique;
+                document.getElementById('resFinal').textContent = data.finalPlan;
+                document.getElementById('resCaptain').textContent = data.finalCaptainVoice;
+                
+                results.style.display = 'flex';
+            } else {
+                alert('Error: ' + (data.error || 'Failed to generate strategy. Have you set GEMINI_API_KEY?'));
+            }
+        } catch (error) {
+            alert('Network error.');
+        } finally {
+            btn.disabled = false;
+            loading.style.display = 'none';
+        }
+    });
+</script>
+
+</body>
+</html>
